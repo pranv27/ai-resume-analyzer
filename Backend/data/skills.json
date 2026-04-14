@@ -1,0 +1,14 @@
+{
+  "skills": [
+    "Python", "Java", "C++", "C#", "JavaScript", "TypeScript", "Ruby", "PHP", "Go", "Rust", "Swift", "Kotlin", "Scala", "R",
+    "React", "Angular", "Vue", "Svelte", "Next.js", "Nuxt.js", "Django", "Flask", "FastAPI", "Spring Boot", "Express", "Laravel", "Rails",
+    "SQL", "PostgreSQL", "MySQL", "MongoDB", "Redis", "Elasticsearch", "Cassandra", "DynamoDB", "SQLite",
+    "Docker", "Kubernetes", "AWS", "Azure", "GCP", "Terraform", "Ansible", "Jenkins", "Git", "CI/CD",
+    "Machine Learning", "Deep Learning", "NLP", "Computer Vision", "Data Science", "Data Engineering", "TensorFlow", "PyTorch", "Keras",
+    "HTML", "CSS", "Sass", "Tailwind CSS", "Bootstrap", "Redux", "GraphQL", "REST API",
+    "Agile", "Scrum", "Jira", "Linux", "Unix", "Bash", "Shell scripting",
+    "Pandas", "NumPy", "Scikit-learn", "Matplotlib", "Seaborn", "Spark", "Hadoop",
+    "Mobile Development", "iOS", "Android", "React Native", "Flutter",
+    "Cybersecurity", "Blockchain", "DevOps", "Microservices", "Serverless"
+  ]
+}

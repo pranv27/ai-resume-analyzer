@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KINETIC | AI Resume Analyzer</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "surface": "#131313",
+                "on-secondary-container": "#b7b5b4",
+                "inverse-primary": "#a14000",
+                "on-secondary": "#303030",
+                "on-surface": "#e5e2e1",
+                "on-error-container": "#ffdad6",
+                "secondary-container": "#474746",
+                "outline-variant": "#5a4136",
+                "tertiary-fixed-dim": "#9ccaff",
+                "surface-dim": "#131313",
+                "primary-container": "#ff6a00",
+                "primary": "#ffb694",
+                "on-tertiary": "#003256",
+                "secondary-fixed-dim": "#c8c6c5",
+                "secondary": "#c8c6c5",
+                "inverse-surface": "#e5e2e1",
+                "on-tertiary-fixed-variant": "#00497a",
+                "surface-container-highest": "#353534",
+                "on-secondary-fixed-variant": "#474746",
+                "on-tertiary-fixed": "#001d35",
+                "background": "#131313",
+                "error": "#ffb4ab",
+                "primary-fixed": "#ffdbcc",
+                "error-container": "#93000a",
+                "tertiary": "#9ccaff",
+                "on-primary-fixed": "#351000",
+                "on-tertiary-container": "#003357",
+                "surface-container-high": "#2a2a2a",
+                "on-primary-container": "#571f00",
+                "on-error": "#690005",
+                "surface-variant": "#353534",
+                "outline": "#a98a7d",
+                "surface-container": "#201f1f",
+                "surface-container-lowest": "#0e0e0e",
+                "secondary-fixed": "#e4e2e1",
+                "tertiary-container": "#009eff",
+                "on-secondary-fixed": "#1b1c1c",
+                "surface-container-low": "#1c1b1b",
+                "inverse-on-surface": "#313030",
+                "surface-bright": "#3a3939",
+                "on-background": "#e5e2e1",
+                "surface-tint": "#ffb694",
+                "on-primary": "#571f00",
+                "tertiary-fixed": "#d0e4ff",
+                "on-surface-variant": "#e2bfb0",
+                "primary-fixed-dim": "#ffb694",
+                "on-primary-fixed-variant": "#7b2f00"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "fontFamily": {
+                "headline": ["Space Grotesk"],
+                "body": ["Manrope"],
+                "label": ["Manrope"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(53, 53, 52, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .kinetic-gradient {
+            background: linear-gradient(135deg, #FFB694 0%, #FF6A00 100%);
+        }
+        .glow-subtle {
+            box-shadow: 0 0 20px rgba(255, 106, 0, 0.2);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary/30">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#131313]/80 backdrop-blur-xl shadow-2xl shadow-black/50">
+<div class="flex justify-between items-center h-16 px-8 max-w-7xl mx-auto font-['Space_Grotesk'] tracking-tight">
+<div class="text-2xl font-bold tracking-tighter text-[#FFB694]">KINETIC</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-[#FF6A00] border-b-2 border-[#FF6A00] pb-1" href="#">Home</a>
+<a class="text-[#C8C6C5] hover:text-[#E5E2E1] transition-colors" href="#">Analyze</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-[#C8C6C5] hover:text-[#FF6A00] transition-all px-4 py-2 font-medium">Login</button>
+<button class="bg-[#FFB694] text-[#351000] px-6 py-2 rounded-full font-bold hover:bg-[#FF6A00] hover:shadow-[0_0_20px_rgba(255,106,0,0.4)] transition-all duration-300 active:scale-95">Get Started</button>
+</div>
+</div>
+</nav>
+<main class="relative pt-16 overflow-hidden">
+<!-- Ambient Background Glows -->
+<div class="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] bg-primary/10 blur-[120px] rounded-full pointer-events-none"></div>
+<div class="absolute bottom-[20%] left-[-10%] w-[400px] h-[400px] bg-tertiary/5 blur-[100px] rounded-full pointer-events-none"></div>
+<!-- Hero Section -->
+<section class="relative max-w-7xl mx-auto px-8 py-20 lg:py-32 grid lg:grid-cols-2 gap-12 items-center">
+<div class="z-10">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant/15 mb-6">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-[0.6875rem] uppercase tracking-widest font-label font-bold text-primary">Next-Gen Intelligence</span>
+</div>
+<h1 class="font-headline text-5xl lg:text-7xl font-bold tracking-tight mb-6 leading-[1.1]">
+                    AI Resume <br/>
+<span class="text-transparent bg-clip-text kinetic-gradient">Analyzer</span>
+</h1>
+<p class="text-lg text-secondary max-w-md mb-10 leading-relaxed">
+                    Analyze your resume and improve your job chances with AI. Our neural engine decodes recruiter intent to place you at the top of the stack.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="kinetic-gradient text-on-primary-fixed px-10 py-4 rounded-full font-extrabold text-lg flex items-center justify-center gap-3 hover:shadow-[0_0_30px_rgba(255,106,0,0.5)] transition-all active:scale-95">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">cloud_upload</span>
+                        Upload Resume
+                    </button>
+<button class="px-10 py-4 rounded-full font-bold border border-outline-variant/30 text-on-surface hover:bg-surface-container-high transition-all">
+                        View Sample
+                    </button>
+</div>
+<div class="mt-12 flex items-center gap-6">
+<div class="flex -space-x-3">
+<img class="w-10 h-10 rounded-full border-2 border-surface" data-alt="portrait of a professional woman with a confident expression in a brightly lit office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5_ATf8d0z-jKtFgjgthNYo0reTmoj25WpGf8zs9c_3zrHM6DnzzBb4pZ03xOzGTv0zlcvE4Mnv4Z9X87DVqWnqtU8J8mi81-x3IdbC77n3lvee0NAOdwn49QBQoe-q9ciwOygl3Ch3Frw8lCkhMguVLoeNuEXBF_tKgBKdfpkJKzkM2ZHrN3PE8Y1p62lR7UOzkNI4jtCZayAbE5xz97U6mwh_bvfxnNg2TKotf-4CwzKtbOnkkEaXnEEeGNTWiWi4B9fnpmfLIIR"/>
+<img class="w-10 h-10 rounded-full border-2 border-surface" data-alt="portrait of a young professional man in a casual business environment with natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAd-VsmWnExW_I28v5EKBtnTYXsCnNBVMWH4vrc2tGoSfeduQki-GN4TtHEHCXNgjfElaC4n2r5g9pZYRVpW6Sjdx_X6Mjj8yqNp0RMECmSuSFWcaAa7U8iDR7FjGdnqxq0JtQUupi-5MKtVw0H1K142Cqxp0wZi_stAZQuaCA8ydxSzqzOo4JSxhOkSyU6QbTAfiyaapv3hUgDpdbbhRU0iqgFX6lADgOsuuqhYEVIp5KjRHZ0Etpm0BJ5XOAvJz4uVlcOCKf8Vzn"/>
+<img class="w-10 h-10 rounded-full border-2 border-surface" data-alt="professional male headshot with a neutral studio background and clean lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgILc4Jq2Fw55MC8DOVMbuGgQQPLjzXRDtspBJrNvAGnoBihFhQLArX2S8YkO3eSQfQXi957CNbdsucHFLn8DdQe6Truqn1oIuoKIJsL_MlFVwxGvpUUTkasGKZV6_xsqLSKOgPjV5lKG4giBPGAHNpAjRar5t7EmdnjHJXt2unbqf_iVnENamlhR6O4nvDMTwZwofX8Iu7ecLh-WklY3g1MPZyWFWup2tkPbfNUChMN3AqSHQPC87cHrzWa-FgtXY5xJc1YlS2Xva"/>
+</div>
+<p class="text-sm text-secondary-fixed-dim font-medium">
+                        Joined by <span class="text-on-surface font-bold">2,400+</span> architects of the future.
+                    </p>
+</div>
+</div>
+<div class="relative lg:h-[600px] flex items-center justify-center">
+<!-- Main Illustration Placeholder / Abstract Tech Art -->
+<div class="relative w-full aspect-square max-w-[500px]">
+<div class="absolute inset-0 kinetic-gradient opacity-20 blur-[80px] rounded-full"></div>
+<div class="relative z-10 w-full h-full glass-panel rounded-[2rem] border border-outline-variant/10 overflow-hidden flex flex-col p-6 shadow-2xl">
+<div class="flex items-center justify-between mb-8">
+<div class="flex gap-2">
+<div class="w-3 h-3 rounded-full bg-error/40"></div>
+<div class="w-3 h-3 rounded-full bg-primary/40"></div>
+<div class="w-3 h-3 rounded-full bg-tertiary/40"></div>
+</div>
+<div class="text-[0.6875rem] font-label text-secondary uppercase tracking-widest">System Status: Active</div>
+</div>
+<!-- Abstract Data Visualization -->
+<div class="flex-1 flex flex-col gap-4">
+<div class="h-12 w-full bg-surface-container-lowest rounded-xl border border-outline-variant/5 animate-pulse"></div>
+<div class="grid grid-cols-3 gap-4">
+<div class="h-24 bg-primary/10 rounded-xl border border-primary/20 flex flex-col items-center justify-center gap-2">
+<span class="text-primary font-headline font-bold text-2xl">98%</span>
+<span class="text-[0.6rem] uppercase tracking-tighter text-primary/70">Match</span>
+</div>
+<div class="h-24 bg-surface-container-high rounded-xl border border-outline-variant/10"></div>
+<div class="h-24 bg-surface-container-high rounded-xl border border-outline-variant/10"></div>
+</div>
+<div class="h-32 w-full bg-surface-container-lowest rounded-xl border border-outline-variant/5 flex items-center justify-center p-4">
+<img class="w-full h-full object-cover rounded-lg opacity-60 mix-blend-screen" data-alt="abstract digital visualization of neural network connections with glowing orange and blue lines on dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTB_GuL739A0FNw8XkccAVS8NvaDqBMfaGzPQLJbIMsTXVDsOdb1VpbLANcFvV6l2h-oY8hAgel0KCuEgLfvcsGPdYMkwbyB_HAvg89EgNjx61zzRqsJF_d9t_DNwx_fG84SBcVhD8C_L5wvharJEmffUqz7-MjMocyvsYREHKT-dQe8eggbFhnUDfq7KsNXrYi_JQpUxCu8Y02PVIIVSYXmSTCW1iFdIwr4yV4m4sYo63eWNHQEv-l_MelcR8YVHxxHDfcOuBjV-M"/>
+</div>
+</div>
+<div class="mt-8 pt-6 border-t border-outline-variant/10 flex justify-between items-center">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg kinetic-gradient flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-fixed text-sm" style="font-variation-settings: 'FILL' 1;">insights</span>
+</div>
+<div class="text-[0.75rem] font-medium">Optimization Engine</div>
+</div>
+<div class="flex gap-1">
+<div class="h-1 w-8 rounded-full bg-primary"></div>
+<div class="h-1 w-4 rounded-full bg-outline-variant/30"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid Features -->
+<section class="max-w-7xl mx-auto px-8 py-24">
+<div class="grid md:grid-cols-3 gap-6">
+<!-- Feature 1 -->
+<div class="md:col-span-2 bg-surface-container-low rounded-[2rem] p-10 flex flex-col justify-between hover:bg-surface-container-high transition-all group overflow-hidden relative">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 blur-3xl rounded-full translate-x-1/2 -translate-y-1/2"></div>
+<div>
+<div class="w-12 h-12 rounded-2xl bg-surface-container-highest flex items-center justify-center mb-6 border border-outline-variant/10 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary">psychology</span>
+</div>
+<h3 class="font-headline text-3xl font-bold mb-4">Semantic Scoring</h3>
+<p class="text-secondary max-w-sm leading-relaxed">
+                            Our AI doesn't just look for keywords. It understands the context of your achievements and maps them to industry-specific expectations.
+                        </p>
+</div>
+<div class="mt-12 flex items-center text-primary font-bold gap-2 cursor-pointer">
+                        Learn how it works <span class="material-symbols-outlined">arrow_forward</span>
+</div>
+</div>
+<!-- Feature 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant/10 rounded-[2rem] p-10 flex flex-col group hover:border-primary/20 transition-all">
+<div class="w-12 h-12 rounded-2xl bg-surface-container-highest flex items-center justify-center mb-6 border border-outline-variant/10 group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined group-hover:text-on-primary-fixed">target</span>
+</div>
+<h3 class="font-headline text-2xl font-bold mb-4">ATS Mastery</h3>
+<p class="text-secondary text-sm leading-relaxed mb-8">
+                        Bypass automated filters with formatting that is guaranteed to be readable by every major tracking system.
+                    </p>
+<div class="mt-auto h-24 w-full bg-surface-container-low rounded-xl overflow-hidden">
+<img class="w-full h-full object-cover opacity-30 grayscale hover:grayscale-0 transition-all" data-alt="close up of digital computer code and data streams on a high resolution display with a dark tech theme" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTDIVtZThi7orqTRuv0Cjct_uwoAaoWtxkHPtyKbp3dduHeUwoawgiO-969riaJ8hwFDCFXYw8KMMLePUcpVFQcAB8B91Z9LXEsmluIeYP6BXkcCDWZJFr0YV-2wS5SJZwgoJ4Fp_s4DxN67K1lK9lSqTIz9BYAl8PE_KF66oZAOYJmwSBiAoBcuCjQEBODD9eumSI3XgPbmsOkiUnlU8Y1psJspyiyVhrNOhDh3D8mNOnx4INEnu7pulZm0sZnVkFgCknU7g89c-o"/>
+</div>
+</div>
+<!-- Feature 3 -->
+<div class="bg-surface-container-high rounded-[2rem] p-10 flex flex-col relative overflow-hidden group">
+<div class="z-10">
+<h3 class="font-headline text-2xl font-bold mb-4">Instant Feedback</h3>
+<p class="text-secondary text-sm leading-relaxed">
+                            Get real-time suggestions on how to rephrase your experience for maximum impact.
+                        </p>
+</div>
+<div class="mt-10 flex flex-col gap-3 z-10">
+<div class="p-3 bg-surface-container-lowest rounded-lg border-l-4 border-primary text-[0.7rem] font-medium">
+                            "Managed 5 people" → "Led a cross-functional team of 5"
+                        </div>
+<div class="p-3 bg-surface-container-lowest rounded-lg border-l-4 border-tertiary text-[0.7rem] font-medium opacity-60">
+                            "Sales growth" → "Engineered 40% revenue acceleration"
+                        </div>
+</div>
+</div>
+<!-- Feature 4 -->
+<div class="md:col-span-2 glass-panel rounded-[2rem] p-10 flex flex-col md:flex-row gap-10 items-center border border-outline-variant/10">
+<div class="flex-1">
+<h3 class="font-headline text-3xl font-bold mb-4">The Architect Dashboard</h3>
+<p class="text-secondary leading-relaxed">
+                            A command center for your career. Track every resume version, monitor score improvements, and see your progress over time with advanced heatmaps.
+                        </p>
+</div>
+<div class="w-full md:w-1/2 aspect-video bg-surface rounded-xl border border-outline-variant/20 shadow-inner p-2">
+<div class="w-full h-full bg-surface-container-low rounded-lg overflow-hidden">
+<img class="w-full h-full object-cover opacity-50" data-alt="modern data analytics dashboard showing colorful charts and graphs on a dark user interface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmYk09ik8fHeDXSV-l_5qVRXnx3s3-xnTU1v1aEva2opqnick-Ngp5uPrZHu1XE2XemK824fymmexLz53O_BfJbHfbbfwha35WueSC1WcCpws6Qa65psFAi7uhsrHG3kD7WFtWhn3F3_Y7A6Q8PgA-726hMyTFYF2BoiOB474QK30A_eD8mYcpueBF4fpGAmo4EUwAQlJq4BjNwLVxtaiHHay1OCVaImcjxSibWJ5F1GXWujM0YAgOmfpNYurfUSJXuHEv7GiQAOST"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="max-w-7xl mx-auto px-8 py-20">
+<div class="relative bg-surface-container-low rounded-[3rem] p-12 lg:p-20 text-center overflow-hidden">
+<div class="absolute inset-0 kinetic-gradient opacity-5"></div>
+<div class="relative z-10 max-w-2xl mx-auto">
+<h2 class="font-headline text-4xl lg:text-5xl font-bold mb-8">Ready to evolve your <br/><span class="text-primary">professional narrative?</span></h2>
+<p class="text-secondary mb-12 text-lg">
+                        Join thousands of professionals who have already secured their dream roles using KINETIC's analysis.
+                    </p>
+<div class="flex flex-col sm:flex-row justify-center items-center gap-6">
+<button class="kinetic-gradient text-on-primary-fixed px-12 py-5 rounded-full font-extrabold text-xl hover:shadow-[0_0_40px_rgba(255,106,0,0.6)] transition-all active:scale-95">
+                            Upload Now
+                        </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-8 mt-auto bg-[#131313] font-['Manrope'] text-[0.6875rem] uppercase tracking-widest border-t border-[#5A4136]/15">
+<div class="flex flex-col md:flex-row justify-between items-center px-12 gap-6">
+<div class="text-sm font-bold text-[#E5E2E1]">KINETIC</div>
+<div class="flex gap-8 text-[#C8C6C5]">
+<a class="hover:text-[#FF6A00] transition-colors opacity-80 hover:opacity-100" href="#">Privacy</a>
+<a class="hover:text-[#FF6A00] transition-colors opacity-80 hover:opacity-100" href="#">Terms</a>
+<a class="hover:text-[#FF6A00] transition-colors opacity-80 hover:opacity-100" href="#">API</a>
+</div>
+<div class="text-[#C8C6C5] opacity-80">© 2024 Kinetic Intelligence.</div>
+</div>
+</footer>
+</body></html>
